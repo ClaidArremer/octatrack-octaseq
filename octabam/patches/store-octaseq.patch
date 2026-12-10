@@ -1,0 +1,14 @@
+diff --git a/modules/store/manifest.py b/modules/store/manifest.py
+index 1073a5b3..f3289a23 100644
+--- a/modules/store/manifest.py
++++ b/modules/store/manifest.py
+@@ -73,6 +73,9 @@ CLIENTS = (
+     # pmute.work and the current bank's copy in CS1 (modules/pattern-mute, sambanks/octabam#1143)
+     ("PATTERN MUTE", "pm", ("loadall_pre", "loadmask_pre", "newproj", "bankw_post", "pstore_pre",
+                             "pstore_post", "preload_post", "tocs1", "fromcs1")),
++    # octaseq.work: OCTASEQ's settings with the project (ClaidArremer/OCTASEQ, patches/store-octaseq.patch)
++    ("OCTASEQ", "os", ("loadall_post", "loadmask_post", "newproj", "bankw_post",
++                       "pstore_pre", "pstore_post", "preload_post")),
+ )
+ 
+ 

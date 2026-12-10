@@ -1,0 +1,38 @@
+diff --git a/modules/scales/manifest.py b/modules/scales/manifest.py
+index e302412b..ae4da889 100644
+--- a/modules/scales/manifest.py
++++ b/modules/scales/manifest.py
+@@ -55,9 +55,8 @@ MODULE = Module(
+     symbol_refs=(SymbolRef(0x400D40C6, 0x4003B790, "sc", "sc_format",
+                            "ARP SETUP KEY formatter: the tonic and the scale's short name"),),
+     detours=(
+-        Detour(0x400442E2, bytes.fromhex("42854284428647f9400135b0"), "sc", "kl_chromatic",
+-               "trig-LED pass, CHROMATIC branch: the track's scale instead of C major",
+-               pad_to=12),
++        # 0x400442E2 (the trig-LED pass's CHROMATIC branch) is OCTASEQ's kb_leds, which hands
++        # MIDI tracks and KEY OFF on to kl_chromatic (octaseq's patches/scales-leds.patch)
+         Detour(0x40056AB8, bytes.fromhex("4ab9460d1e4c"), "sc", "kl_tick",
+                "UI task's per-tick routine: encoder F pressed in ARP SETUP opens the chooser; "
+                "a KEY / SCALE / ROOT turned while in CHROMATIC asks for the trig LEDs"),
+diff --git a/tools/verify/verify_scales.py b/tools/verify/verify_scales.py
+index b070473e..dc5fff6c 100644
+--- a/tools/verify/verify_scales.py
++++ b/tools/verify/verify_scales.py
+@@ -181,7 +181,7 @@ def machine_gate(remix):
+     def symbols():
+         raw = subprocess.check_output(["m68k-elf-nm", str(ROOT / "out/platform/runtime/runtime.elf")],
+                                       text=True)
+-        return {n: int(a, 16) for a, n in re.findall(r"^([0-9a-f]+) [TtBbDd] ((?:sc|kl)_\w+)$", raw, re.M)}
++        return {n: int(a, 16) for a, n in re.findall(r"^([0-9a-f]+) [TtBbDd] ((?:sc|kl|kb)_\w+)$", raw, re.M)}
+ 
+     m = h.Machine(symbol_loader=symbols)
+     u = m.uc
+@@ -201,6 +201,8 @@ def machine_gate(remix):
+         u.mem_write(lib + track, bytes((ext,)))
+     for site, name in ((0x4007a3e2, "sc_encoder"), (0x4009fb58, "sc_output"),
+                        (0x400442e2, "kl_chromatic"), (0x40056ab8, "kl_tick")):
++        if name == "kl_chromatic" and "kb_leds" in m.sym:
++            name = "kb_leds"    # OCTASEQ's KEYBOARD owns the LED pass, handing MIDI and KEY OFF to kl_chromatic
+         if bytes(u.mem_read(site, 6)) != b"\x4e\xf9" + m.sym[name].to_bytes(4, "big"):
+             bad.append(f"{site:#x} is not jmp {name}")
+     if int.from_bytes(u.mem_read(0x400d40c6, 4), "big") != m.sym["sc_format"]:

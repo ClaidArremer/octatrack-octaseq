@@ -1,0 +1,6 @@
+# Built images contain Elektron's OS: never commit or share them.
+firmware/
+*.bin
+*.syx
+*.RMX
+__pycache__/
