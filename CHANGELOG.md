@@ -6,6 +6,11 @@ OCTASEQ for the Elektron Octatrack MKII (OS 1.40C), built with octabam.
 > MASHUP and SHAMPLE have their own repos (linked in the README); JUMP, LOSTSPLASH, GESTALT and DECKS stay in
 > Robbie's own build.
 
+## 0.25, build 38 (9 Dec 2026)
+
+- **DIGISLICE's SLCE dial uses its whole travel**: NOTE at the far left, the sample's last slice at the far right, whatever the slice count (before, the dial was drawn over 0–127, so a 32-slice chain's last slice sat at the top). The page hands the dial SLCE's step (0 to 2 × slices − 1); OCTASEQ's widget (`sl_slce_widget`) scales it over the active track's slices and hands stock's knob (0x400479b4) the result. Emulator, 16 slices: steps 4, 12 and 31 drew at an eighth, a third and the end.
+- Images `OCTATRACK_OCTASEQ38` and `OCTASEQ 38.RMX`.
+
 ## 0.24, build 37 (9 Dec 2026)
 
 - **P-locks work again.** Build 34's guard on the trig-held lock writer (so AMP's F, PROB, takes no lock) wrote every lock at the wrong place: 0x3b past the step instead of 0x59 (LOCK0), so a lock went into the previous step's locks, two settings along, or on a track's first step into its masks and settings (recorder, swing and slide trigs, length, scale). Builds 34, 35 and 36 have it; build 33 doesn't. Emulator: a trig-held AMP VOL turn now leaves T1's record byte for byte as build 30's (VOL lock 55); AMP F with a trig held still writes nothing.

@@ -9,7 +9,7 @@ into an image from your own copy of OS 1.40C.
 
 By Robbie (designed and tested on an Octatrack MKII). GPL-3.0.
 
-> **Status: build 37** (10 Dec 2026), the build running on Robbie's Octatrack.
+> **Status: build 38** (10 Dec 2026), the build running on Robbie's Octatrack.
 
 > **Also for the Octatrack, each in its own repo:** [DIGISLICE](https://github.com/ClaidArremer/octatrack-digislice) (a slice machine for sample chains), [MOCKTRON](https://github.com/ClaidArremer/octatrack-mocktron) (a master stage on the main outs), [MASHUP](https://github.com/ClaidArremer/octatrack-mashup) (beat-repeat and stutter on the main outs) and [SHAMPLE](https://github.com/ClaidArremer/octatrack-shample) (record the main outs to the card). Each builds on its own, or together in one image.
 
